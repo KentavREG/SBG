@@ -1,0 +1,10 @@
+[Unit]
+Description=SBG gateway web panel
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/sb-panel/panel.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

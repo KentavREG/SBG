@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBG · Сетевой шлюз</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script>
+</head>
+<body class="dashboard">
+<aside class="sidebar">
+  <div class="brand"><span class="mark">S</span><div>SBG<small>Сетевой шлюз</small></div></div>
+  <nav aria-label="Разделы панели">
+    <a href="#overview">Обзор</a><a href="#servers">Серверы</a><a href="#connections">Соединения</a>
+    <a href="#subscription">Подписка</a><a href="#rules">Маршрутизация</a><a href="#logs">Журнал</a>
+  </nav>
+  <button class="secondary logout" data-action="logout">Выйти</button>
+</aside>
+<main>
+<header class="topbar"><span>Управление шлюзом</span><span id="status" class="pill">Проверка службы</span></header>
+<div class="content">
+<p class="notice" role="status" hidden></p>
+<section id="overview">
+  <header class="heading"><h1>Обзор</h1><p>Трафик и состояние шлюза</p></header>
+  <div class="metrics">
+    <div class="card"><span>Приём</span><strong id="down">—</strong><small id="down-total"></small></div>
+    <div class="card"><span>Передача</span><strong id="up">—</strong><small id="up-total"></small></div>
+    <div class="card"><span>Активные соединения</span><strong id="count">—</strong></div>
+    <div class="card"><span>Режим выбора</span><strong id="selected">—</strong><small id="active-node"></small></div>
+  </div>
+  <article class="card graph"><div class="row"><h2>Скорость трафика</h2><span class="muted">Последняя минута</span></div>
+    <canvas id="traffic" aria-label="График скорости приёма и передачи"></canvas>
+    <div class="legend"><span>Приём</span><span>Передача</span><span id="scale"></span></div>
+  </article>
+</section>
+<section id="servers" hidden>
+  <header class="heading"><h1>Серверы</h1><p>Автоматический или ручной выбор узла</p></header>
+  <article class="card"><div class="row"><h2>Группа proxy</h2><button class="secondary" data-action="test-all">Проверить задержку</button></div><div id="server-list"></div></article>
+</section>
+<section id="connections" hidden>
+  <header class="heading"><h1>Соединения</h1><p>Активные подключения и их маршруты</p></header>
+  <article class="card">
+   <div class="row"><h2>Подключения</h2><button class="secondary" data-action="disconnect-all">Закрыть все</button></div>
+   <label>Поиск<input id="filter" type="search" placeholder="Домен, IP или маршрут"></label>
+   <div class="table-wrap"><table><thead><tr><th>Назначение</th><th>Источник</th><th>Маршрут</th><th>Приём</th><th>Передача</th><th></th></tr></thead><tbody id="connection-list"></tbody></table></div>
+  </article>
+</section>
+<section id="subscription" hidden>
+  <header class="heading"><h1>Подписка</h1><p>Импорт серверов VLESS + Reality из Xray JSON</p></header>
+  <article class="card"><h2>Источник серверов</h2><p id="subscription-state" class="muted"></p>
+    <form data-endpoint="subscription"><label>Ссылка подписки<input name="url" type="password" inputmode="url" placeholder="https://…" autocomplete="off" required></label>
+    <div class="actions"><button>Сохранить и обновить</button><button type="button" class="secondary" data-action="update">Обновить сейчас</button></div></form>
+    <p class="muted">Автоматическое обновление каждые 6 часов.</p>
+  </article>
+</section>
+<section id="rules" hidden>
+  <header class="heading"><h1>Маршрутизация</h1><p>Исключения для доменов и действующие правила</p></header>
+  <article class="card"><h2>Пользовательские правила</h2><p class="muted">Один домен на строку. Включаются поддомены. При совпадении обоих списков применяется VPN.</p>
+    <form data-endpoint="rules"><div class="split"><label>Через VPN<textarea name="proxy" rows="7" spellcheck="false"></textarea></label><label>Напрямую<textarea name="direct" rows="7" spellcheck="false"></textarea></label></div><button>Сохранить и применить</button></form>
+  </article>
+  <article class="card"><h2>Действующие правила</h2><ol id="rule-list"></ol></article>
+</section>
+<section id="logs" hidden>
+  <header class="heading"><h1>Журнал</h1><p>Диагностика службы и обновлений подписки</p></header>
+  <article class="card"><div class="row"><h2>Служба sing-box</h2><div class="actions"><button class="secondary" data-action="logs">Обновить</button><button class="secondary" data-action="restart">Перезапустить</button></div></div><pre id="service-log"></pre></article>
+  <article class="card"><h2>Обновление подписки по расписанию</h2><pre id="update-log"></pre></article>
+</section>
+</div>
+</main>
+</body></html>

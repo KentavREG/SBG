@@ -1,0 +1,58 @@
+[
+  {
+    "remarks": "🇩🇪 Германия",
+    "outbounds": [
+      {
+        "protocol": "vless",
+        "tag": "proxy",
+        "settings": { "vnext": [ { "address": "de1.example.com", "port": 443,
+          "users": [ { "id": "00000000-0000-0000-0000-000000000000", "encryption": "none", "flow": "xtls-rprx-vision" } ] } ] },
+        "streamSettings": { "network": "tcp", "security": "reality",
+          "realitySettings": { "fingerprint": "firefox", "publicKey": "EXAMPLEPUBLICKEY", "serverName": "sni1.example.com", "shortId": "0123456789abcdef" } }
+      },
+      {
+        "protocol": "vless",
+        "tag": "fb_",
+        "settings": { "vnext": [ { "address": "203.0.113.10", "port": 443,
+          "users": [ { "id": "00000000-0000-0000-0000-000000000000", "encryption": "none", "flow": "xtls-rprx-vision" } ] } ] },
+        "streamSettings": { "network": "tcp", "security": "reality",
+          "realitySettings": { "fingerprint": "firefox", "publicKey": "EXAMPLEPUBLICKEY", "serverName": "sni2.example.com", "shortId": "0123456789abcdef" } }
+      },
+      { "protocol": "freedom", "tag": "direct" }
+    ]
+  },
+  {
+    "remarks": "🇳🇱 Нидерланды",
+    "outbounds": [
+      {
+        "protocol": "vless",
+        "tag": "proxy",
+        "settings": { "vnext": [ { "address": "nl1.example.com", "port": 443,
+          "users": [ { "id": "00000000-0000-0000-0000-000000000000", "encryption": "none", "flow": "xtls-rprx-vision" } ] } ] },
+        "streamSettings": { "network": "tcp", "security": "reality",
+          "realitySettings": { "fingerprint": "firefox", "publicKey": "EXAMPLEPUBLICKEY", "serverName": "sni3.example.com", "shortId": "0123456789abcdef" } }
+      }
+    ]
+  },
+  {
+    "remarks": "🇩🇪 Германия",
+    "outbounds": [
+      {
+        "protocol": "vless",
+        "tag": "proxy",
+        "settings": { "vnext": [ { "address": "de2.example.com", "port": 443,
+          "users": [ { "id": "00000000-0000-0000-0000-000000000000", "encryption": "none", "flow": "xtls-rprx-vision" } ] } ] },
+        "streamSettings": { "network": "tcp", "security": "reality",
+          "realitySettings": { "fingerprint": "firefox", "publicKey": "EXAMPLEPUBLICKEY", "serverName": "sni4.example.com", "shortId": "0123456789abcdef" } }
+      }
+    ]
+  },
+  {
+    "remarks": "WebSocket (пропускается)",
+    "outbounds": [
+      { "protocol": "vless", "tag": "proxy",
+        "settings": { "vnext": [ { "address": "ws.example.com", "port": 443, "users": [ { "id": "x" } ] } ] },
+        "streamSettings": { "network": "ws", "security": "tls" } }
+    ]
+  }
+]
